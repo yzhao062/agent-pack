@@ -79,7 +79,7 @@ A reference matrix for which packs to load on which kinds of project:
 
 An OSS repo that wants `promo-video` or `promo-poster` loads `acad-skills` as well.
 
-`promo-video` was called `demo-video` until December 2026. After bootstrapping a repository that installed `demo-video`, remove `.claude/skills/demo-video/` and `.claude/commands/demo-video.md`, and on macOS and Linux also the `.agents/skills/demo-video` link. The pack composer leaves these paths in place after a rename.
+`promo-video` was called `demo-video` until December 2026. After bootstrapping a repository that installed `demo-video`, remove `.claude/skills/demo-video/` and `.claude/commands/demo-video.md`: the pack composer removes the old `.agents/skills/demo-video` link for Codex but leaves these two paths in place.
 
 > [!NOTE]
 > Active skill installation requires `anywhere-agents` v0.5.0+, which added direct-URL pack discovery and the 4-method auth chain. Consumers still on v0.4.0 can use the passive bodies (`profile`, `paper-workflow`) by copying them into local instructions or by registering the packs in a bootstrap manifest they control; the active `acad-skills` pack is loadable only on v0.5.0+.
