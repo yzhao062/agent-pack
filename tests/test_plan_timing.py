@@ -1,9 +1,9 @@
-"""Regression tests for skills/demo-video/scripts/plan_timing.py (stdlib unittest, Python 3.9+, no network)."""
+"""Regression tests for skills/promo-video/scripts/plan_timing.py (stdlib unittest, Python 3.9+, no network)."""
 import importlib.util
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills" / "demo-video" / "scripts" / "plan_timing.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills" / "promo-video" / "scripts" / "plan_timing.py"
 spec = importlib.util.spec_from_file_location("plan_timing", SCRIPT)
 pt = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pt)
