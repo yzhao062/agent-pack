@@ -77,7 +77,8 @@ packs:
       Codex, Claude, Agy, and Grok, synthesized into an area-chair decision
       and a score-improvement plan), demo-video (a one-minute demo or promo video of
       a research code project, made from real REPL output and rendered by
-      script, with original music and optional edge-tts narration).
+      script, with original music and optional edge-tts narration, or a
+      narrated explainer of a research idea timed from its script).
       Loadable via anywhere-agents v0.5.0+ remote pack consumption; copies
       each skill to .claude/skills/<name>/ in the consumer repo. Declaring
       codex lets anywhere-agents link each skill under .agents/skills/ on
