@@ -24,12 +24,14 @@ should be a single model-neutral prompt that can be pasted directly into the
 tool. Keep it clean enough that the model can follow it without seeing the
 entire local figure workflow.
 
-Structure that prompt in this order:
+For first-round alternatives, deliver one independently usable prompt per candidate. Follow editable-figure's candidate-specific gallery mapping and visual comparison. State the shared takeaway and choose the evidence needed for this direction. Background facts can stay in the source note. Give the artwork a specific relationship to explain and use text for the terms, conditions, and results a reader needs to interpret it. Give each prompt room to interpret the subject from its own viewpoint. When feedback concerns reading load, preserve the chosen viewpoint and change the affected passage or panel. For example, replace repetitive rows with a visual comparison while retaining the measured finding, or reduce a distracting illustration while preserving the action it explains. Share the science and requested constraints; leave each candidate's geometry open. Use a fixed layout for a selected composition or when the author supplies it.
+
+For exploration, condense the relevant items below into a short, stand-alone prompt. Omit unused fields and combine repeated instructions. Keep source comparisons, candidate fusion, and manuscript checks in the working notes. For detailed handoffs after selection, follow the order below and use the detailed prompt template.
 
 1. figure type and scientific context
 2. core message
 3. reviewer takeaway
-4. required layout
+4. visual question for this candidate and any author-required layout
 5. required semantic elements
 6. required arrows or dependencies
 7. selected style-reference images and qualities to transfer or avoid
@@ -71,7 +73,7 @@ It is acceptable to use a soft prestige anchor such as
 of polish, but translate that into general figure qualities rather than domain-
 specific biological styling.
 
-## Minimal Universal Prompt Template
+## Detailed Prompt Template
 
 ```text
 Create a publication-quality scientific figure.
@@ -85,12 +87,11 @@ Reviewer takeaway:
 Figure archetype:
 [overview architecture / thrust mechanism / workflow pipeline / timeline]
 
-Required layout:
-[left-to-right / layered / hub-and-spoke / stacked]
+Composition brief:
+[Describe the relationship the reader should see. Name the terms, conditions, and evidence that must remain legible. For a revision, name what already communicates well. Specify geometry only if already selected or required.]
 
-Required elements:
-- ...
-- ...
+Source details for this direction:
+[Supply the exact values or field names the image may use. Omit unspecified details. Let the artist integrate evidence into the drawing.]
 
 Required arrows or dependencies:
 - ...
@@ -143,15 +144,14 @@ When the first generation is directionally correct but still wrong in detail:
 - if layout, semantics, and style are all wrong at once, restart from the
   original brief rather than stacking contradictory revision prompts
 
-Good delta feedback looks like:
+For a selected composition, good delta feedback looks like:
 
 - keep the current hub-and-spoke layout, but enlarge labels and remove the
   background texture
 - preserve the current color roles, but reduce decorative icons and clarify
   the directional arrows
-- keep the overall composition, but replace the center artwork with a cleaner
-  workflow schematic
-- keep the top-level structure, but shorten all in-figure text to noun phrases
+- keep the action visible and simplify the background around it
+- keep necessary conditions and results when cutting text that repeats a visible relationship
 
 ## Acceptable Uses Of Outside Outputs
 

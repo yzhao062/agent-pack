@@ -32,12 +32,12 @@ A strong prompt for a research or technical figure should:
 
 ## Recommended Prompt Layers
 
-Write prompts in this order:
+For exploration, choose only the cues that help this direction and combine them freely in a short prompt. For detailed handoffs after selection, use this order:
 
 1. `figure type`
 2. `core message`
 3. `reviewer takeaway`
-4. `layout`
+4. `visual question and any selected or required layout`
 5. `required elements`
 6. `required arrows or dependencies`
 7. `selected style-reference images and qualities to transfer or avoid`
@@ -80,14 +80,7 @@ These are strong default requirements for polished scientific figures:
 
 ## Text Density Rule
 
-Outside image models are weak at dense typography. Default to:
-
-- short block titles
-- at most one short supporting line per major block
-- concise labels instead of paragraph text
-
-If the user prioritizes beauty over exact wording, tell the model to preserve
-clean label regions that can be refined later if needed.
+Show the relationship visually and give it precise terms, conditions, and evidence in readable text. Choose the amount of text by what the reader needs to interpret the picture. Reserve space for exact labels during reconstruction if the generator renders them poorly.
 
 ## Prestige Anchors
 
