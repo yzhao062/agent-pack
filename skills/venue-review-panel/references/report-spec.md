@@ -35,7 +35,7 @@ Use tables for repeated comparisons and priorities, but keep analytical reasonin
 
 - Preserve each reviewer's raw score and confidence.
 - Give all four families a row in the reviewer score table. A family with no review keeps its row, with `not configured` (an external Grok route that meets the not-configured rule in `SKILL.md`) or the route failure in place of a score, and `n/a` for confidence, model, and effort.
-- For each completed review, give the model and effort the external reviewer actually ran on, taken from the `actual` record, or the session's model and effort in the coordinator's row. Show every known value and mark only an unavailable one `unknown`. Label a completed review whose run showed `MODEL-MISMATCH` or `MODEL-UNVERIFIED`, and say what the label means for that score.
+- For each completed review, show the requested and actual model and effort. Use the external reviewer's `actual` record even for the coordinator's family when dispatched separately. Use current-session evidence only for a review written in that session. Show every known value and mark only an unavailable one `unknown`. Label a completed review whose run showed `MODEL-MISMATCH` or `MODEL-UNVERIFIED`, and say what the label means for that score.
 - Keep Chinese-model guardrail scores and findings in the guardrail section. The panel findings, calibrated score, and priority list are final before guardrail triage.
 - Label the calibrated score as the panel or area-chair-style judgment.
 - State why reviewers disagree, not only that they disagree.
