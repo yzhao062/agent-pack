@@ -31,9 +31,12 @@ import os
 import sys
 
 try:
-    import fitz  # PyMuPDF
-except ImportError:  # pragma: no cover - depends on the environment
-    fitz = None
+    import pymupdf as fitz
+except ImportError:  # Older releases expose only fitz.
+    try:
+        import fitz
+    except ImportError:
+        fitz = None
 
 DEFAULT_MIN_PT = 7.0
 TOLERANCE_PT = 0.05     # PDF sizes carry float noise

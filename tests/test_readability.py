@@ -60,7 +60,7 @@ class ReadabilityTest(unittest.TestCase):
         return context.start()
 
     def answer(self, command, **kwargs):
-        if command[0] == "claude":
+        if "-p" in command:
             return subprocess.CompletedProcess(command, 0, stdout=json.dumps({
                 "session_id": command[command.index("--session-id") + 1],
                 "subtype": "success", "is_error": False, "result": "清楚。\nPASS",
@@ -110,6 +110,25 @@ class ReadabilityTest(unittest.TestCase):
         self.assertEqual(command[command.index("--sandbox") + 1], "read-only")
         self.assertIn('model_reasoning_effort="tier"', command)
         self.assertEqual(actual[-2:], ["--stderr-file", opts["stderr"].name])
+
+    def test_binary_and_registry_overrides_keep_the_callers_base_directory(self):
+        for coordinator, variable, binary in [
+            ("codex", "CLAUDE_BIN", "tools/custom-claude"),
+            ("claude", "CODEX_BIN", "custom-codex"),
+            ("claude", "CODEX_BIN", " ~/bin/custom-codex "),
+        ]:
+            with self.subTest(coordinator=coordinator), patch.dict(
+                os.environ, {variable: binary, "AGENT_MODELS_FILE": "configs/models.json"}
+            ):
+                self.lookup.reset_mock()
+                self.lookup.side_effect = ["example tier", "actual=example tier status=ok"]
+                self.assertEqual(self.call(coordinator), 0)
+                command = self.run.call_args.args[0]
+                expected = os.path.expanduser(binary.strip())
+                self.assertEqual(command[0], os.path.abspath(expected) if "/" in expected else expected)
+                self.assertNotEqual(self.run.call_args.kwargs["cwd"], self.base)
+                for call in self.lookup.call_args_list:
+                    self.assertIsNone(call.kwargs.get("cwd"))
 
     def test_unknown_or_mismatched_model_cannot_supply_advice(self):
         for status in ("unknown", "mismatch", "ok\nstatus=mismatch"):

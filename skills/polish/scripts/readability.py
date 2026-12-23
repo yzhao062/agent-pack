@@ -40,9 +40,12 @@ Passage (JSON string) follows.
 def read_once(coordinator, audience, passage, work):
     registry = resolver()
     family = {"codex": "claude", "claude": "codex"}[coordinator]
+    binary = os.path.expanduser(os.environ.get(f"{family.upper()}_BIN", "").strip() or family)
+    if os.path.dirname(binary):
+        binary = os.path.abspath(binary)
     model, effort = subprocess.check_output(
         registry + ["resolve", "--family", family, "--role", "reviewer"],
-        text=True, timeout=10, cwd=work,
+        text=True, timeout=10,
     ).split()
     env = os.environ.copy()
     log = work / "stderr"
@@ -51,7 +54,7 @@ def read_once(coordinator, audience, passage, work):
         env.pop("CLAUDECODE", None)
         env["CLAUDE_CODE_EFFORT_LEVEL"] = effort
         command = [
-            "claude", "-p", "--model", model, "--effort", effort,
+            binary, "-p", "--model", model, "--effort", effort,
             "--session-id", session, "--setting-sources", "project,local",
             "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
             "--tools", "", "--output-format", "json",
@@ -60,7 +63,7 @@ def read_once(coordinator, audience, passage, work):
     else:
         output = work / "answer"
         command = [
-            "codex", "exec", "--ephemeral", "--ignore-user-config",
+            binary, "exec", "--ephemeral", "--ignore-user-config",
             "--skip-git-repo-check", "--sandbox", "read-only",
             "--disable", "shell_tool", "-c", 'web_search="disabled"',
             "--model", model, "-c", "model_reasoning_effort=" + json.dumps(effort),
@@ -99,7 +102,7 @@ def read_once(coordinator, audience, passage, work):
     actual = subprocess.check_output(
         registry + ["actual", "--family", family, "--expect-model", model,
                     "--expect-effort", effort] + evidence,
-        text=True, timeout=10, cwd=work,
+        text=True, timeout=10,
     ).strip()
     print(f"readability: {family} requested={model} {effort} {actual}", file=sys.stderr)
     if not re.fullmatch(r"actual=\S+ \S+ status=ok", actual):
