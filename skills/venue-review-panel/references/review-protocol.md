@@ -20,12 +20,12 @@ Do not include the coordinator's preliminary opinion, another reviewer's score, 
 
 Each raw review should contain these sections:
 
-1. Manuscript summary and claimed contributions.
+1. Manuscript summary and claimed contributions. State the central question in one sentence and flag any mismatch with the title or section openings.
 2. Overall score, recommendation, and confidence.
 3. Major strengths.
 4. Major weaknesses ranked by decision impact, with section, table, figure, or page anchors.
 5. Minor weaknesses and presentation issues, including material that buries the main line: defenses no retained claim needs, or process history that supports no retained claim.
-6. Technical audit of estimands, controls, statistical units, uncertainty, multiplicity, leakage or selection, sensitivity, and claim boundaries.
+6. Technical audit of estimands, controls, statistical units, uncertainty, multiplicity, leakage or selection, sensitivity, and claim boundaries. Trace each reported comparison to an actual outcome in the paper or supplied supplement. Separate missing results from files the reviewer could not access.
 7. Novelty and significance relative to the closest work, including any supported contribution the manuscript states too weakly for a reader to see.
 8. Questions whose answers could change the score.
 9. Prioritized score-improvement list, divided into existing-artifact analyses and substantial new experiments.
