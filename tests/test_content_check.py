@@ -346,6 +346,20 @@ class Compare(unittest.TestCase):
         report = self.cli("compare", "--repo", str(self.repo), "--baseline", str(base), str(self.target))
         self.assertIn("0 count change(s)", report)
 
+    def test_batch_keeps_current_values_per_file_even_when_totals_match(self):
+        results = self.target.with_name("results.tex")
+        files = [str(self.target), str(results)]
+        base = Path(self.tmp.name) / "batch"
+        self.target.write_text("Training used 120 trials.")
+        results.write_text("Testing used 45 trials.")
+        self.cli("snapshot", "--repo", str(self.repo), "--out", str(base), *files)
+        self.target.write_text("Training used 45 trials.")
+        results.write_text("Testing used 120 trials.")
+        report = self.cli("compare", "--repo", str(self.repo), "--baseline", str(base), *files)
+        self.assertIn(f"120 1 -> 0 (also in {results.relative_to(self.repo)})", report)
+        self.assertIn(f"45 1 -> 0 (also in {self.target.relative_to(self.repo)})", report)
+        self.assertIn("4 count change(s) in 2 file(s)", report)
+
     def test_leads_reach_the_main_file_and_tables_of_a_sectioned_paper(self):
         sections = self.repo / "paper" / "sections"
         (self.repo / "paper" / "tables").mkdir()
