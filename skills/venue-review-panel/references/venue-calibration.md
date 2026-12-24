@@ -8,7 +8,7 @@ Venue criteria and score labels change. Verify the current cycle from the venue'
 2. Open the official reviewer guide and, when relevant, area-chair guidance.
 3. Extract the allowed overall-score values, labels, confidence scale, and review dimensions.
 4. Note venue-specific policies that affect evaluation, such as contemporaneous work, anonymity, reproducibility, ethics, or artifact expectations.
-5. Put the exact scale and links in the neutral reviewer prompt.
+5. Include the verified criteria, relevant policies, exact score values and labels, and confidence scale in the neutral brief. Cite the official URLs so readers can trace the rubric.
 
 If the official scale or confidence rubric cannot be verified, do not guess from memory. Produce the technical review without a numeric score and ask for the venue guidance or permission to use a clearly labeled provisional scale.
 
